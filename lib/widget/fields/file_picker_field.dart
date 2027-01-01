@@ -39,15 +39,23 @@ class _GSFilePickerFieldState extends State<FormFilePickerField> {
   StateManager? _stateManager;
 
   Future<void> _pickFiles() async {
-    FilePickerResult? result = await FilePicker.pickFiles(
-      allowMultiple: widget.model.allowMultiple,
-      type: widget.model.fileType,
-      allowedExtensions: widget.model.allowedExtensions,
-    );
+    final List<PlatformFile> result;
+    if (widget.model.allowMultiple) {
+      result = await FilePicker.pickFiles(
+        type: widget.model.fileType,
+        allowedExtensions: widget.model.allowedExtensions,
+      );
+    } else {
+      final file = await FilePicker.pickFile(
+        type: widget.model.fileType,
+        allowedExtensions: widget.model.allowedExtensions,
+      );
+      result = file == null ? [] : [file];
+    }
 
-    if (result != null) {
+    if (result.isNotEmpty) {
       setState(() {
-        widget._files = result.files;
+        widget._files = result;
         _stateManager?.set(widget.model.tag, widget._files);
       });
     }

@@ -45,12 +45,11 @@ class _GSMultiMediaAttachmentFieldState
 
   void _pickFiles() async {
     final result = await FilePicker.pickFiles(
-      allowMultiple: true,
       type: FileType.media,
     );
-    if (result != null) {
+    if (result.isNotEmpty) {
       setState(() {
-        for (var file in result.files) {
+        for (var file in result) {
           if (file.extension == 'jpg' ||
               file.extension == 'jpeg' ||
               file.extension == 'png') {
